@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { LogIn, KeyRound } from 'lucide-vue-next';
+import PasswordInput from '@/components/PasswordInput.vue';
 import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 import { extractErrorMessage, extractFieldErrors } from '@/services/api';
@@ -79,16 +80,13 @@ async function handleSubmit() {
                     <p v-if="errors.email" class="mt-1 text-xs font-medium text-rose-600">{{ errors.email[0] }}</p>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-slate-800">Password</label>
-                    <input
-                        v-model="form.password"
-                        type="password"
-                        placeholder="••••••••"
-                        class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                    />
-                    <p v-if="errors.password" class="mt-1 text-xs font-medium text-rose-600">{{ errors.password[0] }}</p>
-                </div>
+                <PasswordInput
+                    v-model="form.password"
+                    label="Password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    :error="errors.password?.[0]"
+                />
 
                 <button
                     type="submit"

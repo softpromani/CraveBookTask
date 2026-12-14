@@ -1,7 +1,8 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { UserPlus } from 'lucide-vue-next';
+import { UserPlus, CheckCircle2 } from 'lucide-vue-next';
+import PasswordInput from '@/components/PasswordInput.vue';
 import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 import { extractErrorMessage, extractFieldErrors } from '@/services/api';
@@ -19,6 +20,10 @@ const form = reactive({
 
 const errors = ref({});
 const submitting = ref(false);
+
+const passwordsMatch = computed(
+    () => Boolean(form.password_confirmation) && form.password === form.password_confirmation
+);
 
 function validateClient() {
     const next = {};
@@ -94,27 +99,30 @@ async function handleSubmit() {
                     <p v-if="errors.email" class="mt-1 text-xs font-medium text-rose-600">{{ errors.email[0] }}</p>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-slate-800">Password</label>
-                    <input
-                        v-model="form.password"
-                        type="password"
-                        placeholder="At least 8 characters"
-                        class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                    />
-                    <p v-if="errors.password" class="mt-1 text-xs font-medium text-rose-600">{{ errors.password[0] }}</p>
-                </div>
+                <PasswordInput
+                    v-model="form.password"
+                    label="Password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    :show-strength="true"
+                    :error="errors.password?.[0]"
+                />
 
                 <div>
-                    <label class="block text-sm font-semibold text-slate-800">Confirm Password</label>
-                    <input
+                    <PasswordInput
                         v-model="form.password_confirmation"
-                        type="password"
+                        label="Confirm Password"
                         placeholder="Repeat password"
-                        class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        autocomplete="new-password"
+                        :error="errors.password_confirmation?.[0]"
                     />
-                    <p v-if="errors.password_confirmation" class="mt-1 text-xs font-medium text-rose-600">
-                        {{ errors.password_confirmation[0] }}
+                    <p
+                        v-if="form.password_confirmation && !errors.password_confirmation"
+                        class="mt-1 flex items-center gap-1 text-xs font-medium"
+                        :class="passwordsMatch ? 'text-emerald-600' : 'text-rose-600'"
+                    >
+                        <CheckCircle2 v-if="passwordsMatch" class="h-3.5 w-3.5" />
+                        {{ passwordsMatch ? 'Passwords match' : 'Passwords do not match' }}
                     </p>
                 </div>
 
