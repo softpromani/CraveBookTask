@@ -7,6 +7,7 @@ import BookDetailView from '@/views/public/BookDetailView.vue';
 import ContactView from '@/views/public/ContactView.vue';
 import LoginView from '@/views/auth/LoginView.vue';
 import RegisterView from '@/views/auth/RegisterView.vue';
+import ProfileView from '@/views/ProfileView.vue';
 
 import AuthorBooksView from '@/views/author/AuthorBooksView.vue';
 import AuthorPromotionsView from '@/views/author/AuthorPromotionsView.vue';
@@ -26,6 +27,7 @@ const routes = [
 
     { path: '/login', name: 'login', component: LoginView, meta: { guestOnly: true } },
     { path: '/register', name: 'register', component: RegisterView, meta: { guestOnly: true } },
+    { path: '/profile', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
 
     // Author routes
     { path: '/author', redirect: '/author/books', meta: { requiresAuth: true, role: 'author' } },

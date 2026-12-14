@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { BookMarked, Menu, X, LogOut, LayoutDashboard, ShieldCheck } from 'lucide-vue-next';
+import { BookMarked, Menu, X, LogOut, LayoutDashboard, ShieldCheck, UserCog } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 
@@ -77,11 +77,26 @@ async function handleLogout() {
                         Admin Dashboard
                     </RouterLink>
 
-                    <div class="flex items-center gap-2 border-l border-slate-200 pl-3">
-                        <div class="text-right leading-tight">
-                            <p class="text-xs font-semibold text-slate-900">{{ auth.user.value?.name }}</p>
-                            <p class="text-[11px] uppercase tracking-wider text-slate-500">{{ auth.user.value?.role }}</p>
-                        </div>
+                    <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+                        <RouterLink
+                            to="/profile"
+                            title="Profile & Password Settings"
+                            class="flex items-center gap-2 rounded-xl px-2.5 py-1.5 transition hover:bg-slate-100"
+                        >
+                            <div class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-900 text-xs font-bold text-amber-400">
+                                <img
+                                    v-if="auth.user.value?.avatar_url"
+                                    :src="auth.user.value.avatar_url"
+                                    :alt="auth.user.value?.name"
+                                    class="h-full w-full object-cover"
+                                />
+                                <span v-else>{{ (auth.user.value?.name || 'U').charAt(0).toUpperCase() }}</span>
+                            </div>
+                            <div class="text-left leading-tight">
+                                <p class="text-xs font-semibold text-slate-900">{{ auth.user.value?.name }}</p>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-500">{{ auth.user.value?.role }}</p>
+                            </div>
+                        </RouterLink>
                         <button
                             type="button"
                             class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
@@ -149,6 +164,14 @@ async function handleLogout() {
                         @click="mobileOpen = false"
                     >
                         Admin Dashboard
+                    </RouterLink>
+                    <RouterLink
+                        to="/profile"
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                        @click="mobileOpen = false"
+                    >
+                        <UserCog class="h-4 w-4" />
+                        Profile &amp; Password
                     </RouterLink>
                     <button
                         type="button"

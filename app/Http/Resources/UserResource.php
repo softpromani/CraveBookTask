@@ -22,6 +22,9 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'role' => $this->role?->value,
             'role_label' => $this->role?->label(),
+            'bio' => $this->bio,
+            'website' => $this->website,
+            'avatar_url' => $this->avatar_url,
             'created_at' => $this->created_at?->toISOString(),
         ];
     }

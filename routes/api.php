@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\Author\BookController as AuthorBookController;
 use App\Http\Controllers\Api\Author\PromotionOrderController as AuthorPromotionOrderController;
 use App\Http\Controllers\Api\Author\PromotionPlanController as AuthorPromotionPlanController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\Public\BookController as PublicBookController;
 use App\Http\Controllers\Api\Public\ContactController as PublicContactController;
 use App\Http\Controllers\Api\Public\HomeController as PublicHomeController;
@@ -32,6 +33,16 @@ Route::prefix('auth')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout']);
     });
 });
+
+// Profile & password management (authenticated authors & admins)
+Route::prefix('profile')
+    ->middleware('auth:sanctum')
+    ->group(function (): void {
+        Route::get('/', [ProfileController::class, 'show']);
+        Route::put('/', [ProfileController::class, 'update']);
+        Route::post('/', [ProfileController::class, 'update']);
+        Route::put('/password', [ProfileController::class, 'updatePassword']);
+    });
 
 // Author endpoints
 Route::prefix('author')

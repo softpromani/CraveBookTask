@@ -64,6 +64,10 @@ export function useAuthStore() {
         }
     }
 
+    function setUser(user) {
+        persistAuth(user, state.token);
+    }
+
     return {
         state,
         user: computed(() => state.user),
@@ -74,5 +78,6 @@ export function useAuthStore() {
         login,
         register,
         logout,
+        setUser,
     };
 }
