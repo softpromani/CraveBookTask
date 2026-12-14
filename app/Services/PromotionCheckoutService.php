@@ -48,8 +48,7 @@ class PromotionCheckoutService
             ]);
 
             $result = $gateway->initiate($order, [
-                'success_url' => $data['success_url'] ?? null,
-                'cancel_url' => $data['cancel_url'] ?? null,
+                'return_origin' => $data['return_origin'] ?? null,
             ]);
 
             $order->update([

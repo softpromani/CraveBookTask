@@ -140,6 +140,7 @@ it('supports stripe test-mode checkout initiation and session verification', fun
         'book_id' => $book->id,
         'promotion_date' => now()->addDays(4)->toDateString(),
         'payment_method' => 'stripe',
+        'return_origin' => 'http://127.0.0.1:8000',
     ]);
 
     $initResponse->assertCreated()

@@ -29,10 +29,9 @@ class StripePaymentGateway implements PaymentGatewayInterface
     {
         $client = $this->resolveClient();
 
-        $appUrl = rtrim((string) config('app.url'), '/');
-        $rawSuccessUrl = $context['success_url'] ?? "{$appUrl}/author/checkout?stripe_status=success&order_id={$order->id}&session_id={CHECKOUT_SESSION_ID}";
-        $successUrl = str_replace('{ORDER_ID}', (string) $order->id, $rawSuccessUrl);
-        $cancelUrl = $context['cancel_url'] ?? "{$appUrl}/author/checkout?stripe_status=cancelled&order_id={$order->id}";
+        $baseUrl = rtrim((string) ($context['return_origin'] ?: config('app.url')), '/');
+        $successUrl = "{$baseUrl}/author/checkout?stripe_status=success&order_id={$order->id}&session_id={CHECKOUT_SESSION_ID}";
+        $cancelUrl = "{$baseUrl}/author/checkout?stripe_status=cancelled&order_id={$order->id}";
 
         $order->loadMissing(['book', 'plan', 'author']);
 

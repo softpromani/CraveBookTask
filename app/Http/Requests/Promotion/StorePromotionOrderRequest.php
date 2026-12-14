@@ -22,8 +22,7 @@ class StorePromotionOrderRequest extends FormRequest
             'book_id' => ['required', 'integer', 'exists:books,id'],
             'promotion_date' => ['required', 'date', 'after_or_equal:today'],
             'payment_method' => ['sometimes', 'string', Rule::in(['demo', 'stripe'])],
-            'success_url' => ['nullable', 'url'],
-            'cancel_url' => ['nullable', 'url'],
+            'return_origin' => ['nullable', 'url'],
         ];
     }
 }

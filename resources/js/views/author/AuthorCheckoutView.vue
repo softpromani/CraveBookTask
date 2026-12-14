@@ -64,14 +64,12 @@ async function handleConfirm() {
     errorMessage.value = '';
 
     try {
-        const origin = window.location.origin;
         const { data } = await api.post('/author/checkout', {
             promotion_plan_id: checkout.draft.plan.id,
             book_id: checkout.draft.book.id,
             promotion_date: checkout.draft.promotion_date,
             payment_method: paymentMethod.value,
-            success_url: `${origin}/author/checkout?stripe_status=success&order_id=${'{ORDER_ID}'}&session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${origin}/author/checkout?stripe_status=cancelled`,
+            return_origin: window.location.origin,
         });
 
         if (data.requires_redirect && data.checkout_url) {
